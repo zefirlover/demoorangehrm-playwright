@@ -18,6 +18,10 @@ export default class Page {
         await this.openUrl("/");
     }
 
+    async reloadPage() {
+        await this.page.reload();
+    }
+
     async getElement(selector: string) {
         return this.page.locator(selector);
     }

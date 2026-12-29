@@ -23,6 +23,7 @@
     },
     "homepage": "https://github.com/zefirlover/demoorangehrm-playwright#readme",
     "devDependencies": {
+        "@faker-js/faker": "^10.6.0",
         "@playwright/test": "^1.66.1",
         "@types/node": "^26.6.12",
         "allure": "^3.34.1",
