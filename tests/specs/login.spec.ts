@@ -16,4 +16,20 @@ test.describe('Login page testing', () => {
             await expect.soft(await element).toBeVisible();
         }
     })
+
+    test('Verify user can login with valid credentials', async ({ helper, headerComponent }) => {
+        await helper.login(process.env.STANDART_USERNAME!, process.env.STANDART_PASSWORD!);
+        await expect(await headerComponent.getUserDropdown()).toBeVisible();
+    })
+
+    test('Verify user can logout after login', async ({ helper, loginPage, headerComponent }) => {
+        await helper.login(process.env.STANDART_USERNAME!, process.env.STANDART_PASSWORD!);
+        await headerComponent.waitForUserDropdown();
+        await helper.logout();
+        await expect(await loginPage.getUsernameInput()).toBeVisible();
+    })
+
+    test.afterEach(async ({ helper }) => {
+        await helper.logout();
+    })
 })

@@ -29,4 +29,8 @@ export default class Page {
     async enterText(locator: Locator, text: string) {
         await locator.fill(text);
     }
+
+    async waitForLocator(locator: Locator) {
+        await locator.waitFor({ state: 'visible' });
+    }
 }
