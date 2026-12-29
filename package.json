@@ -1,0 +1,31 @@
+{
+    "name": "demoorangehrm-playwright",
+    "version": "1.0.0",
+    "description": "Web automation testing project for the OrangeHRM opensource-demo website, built using Typescript and Playwright.",
+    "main": "index.js",
+    "scripts": {
+        "test": "playwright test",
+        "test:ui": "playwright test --ui",
+        "test:headed": "playwright test --headed",
+        "allure:generate": "allure generate allure-results --output allure-report --clean",
+        "allure:open": "allure open allure-report",
+        "pretest": "node -e \"fs.rmSync('allure-results',{recursive:true,force:true})\""
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/zefirlover/demoorangehrm-playwright.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/zefirlover/demoorangehrm-playwright/issues"
+    },
+    "homepage": "https://github.com/zefirlover/demoorangehrm-playwright#readme",
+    "devDependencies": {
+        "@playwright/test": "^1.66.1",
+        "@types/node": "^26.6.12",
+        "allure": "^3.34.1",
+        "allure-playwright": "^3.17.0"
+    }
+}
