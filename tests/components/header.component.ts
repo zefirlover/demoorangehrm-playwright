@@ -6,10 +6,6 @@ const userDropdown = 'li:has('+userProfileImg+')';
 const logoutOption = userDropdown+' a[href*="/auth/logout"]';
 
 export class HeaderComponent extends Page {
-    async getPageTitle() {
-        return await super.getElement(pageTitle);
-    }
-
     async getUserDropdown() {
         return await super.getElement(userDropdown);
     }

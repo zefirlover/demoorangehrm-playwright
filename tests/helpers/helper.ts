@@ -3,6 +3,7 @@ import { LoginPage } from '../pages/login.page';
 import { AdminPage } from '../pages/admin.page';
 import { AddUserPage } from '../pages/addUser.page';
 import { HeaderComponent } from '../components/header.component';
+import { AttachmentsComponent } from '../components/attachments.component';
 
 const cyrillicLetters = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя';
 
@@ -11,12 +12,20 @@ export class Helper {
     readonly headerComponent: HeaderComponent;
     readonly adminPage: AdminPage;
     readonly addUserPage: AddUserPage;
+    readonly attachmentsComponent: AttachmentsComponent;
 
-    constructor(loginPage: LoginPage, headerComponent: HeaderComponent, adminPage: AdminPage, addUserPage: AddUserPage) {
+    constructor(
+        loginPage: LoginPage,
+        headerComponent: HeaderComponent,
+        adminPage: AdminPage,
+        addUserPage: AddUserPage,
+        attachmentsComponent: AttachmentsComponent,
+    ) {
         this.loginPage = loginPage;
         this.headerComponent = headerComponent;
         this.adminPage = adminPage;
         this.addUserPage = addUserPage;
+        this.attachmentsComponent = attachmentsComponent;
     }
 
     async login(login: string, password: string) {
@@ -53,6 +62,14 @@ export class Helper {
         await this.adminPage.clickFirstEmployeeNameOption();
         await this.adminPage.clickSearchButton();
         await this.adminPage.waitForTableLoaded();
+    }
+
+    async uploadAttachment(filePath: string, description: string) {
+        await this.attachmentsComponent.clickAddButton();
+        await this.attachmentsComponent.selectFile(filePath);
+        await this.attachmentsComponent.fillCommentInput(description);
+        await this.attachmentsComponent.clickSaveButton();
+        await this.attachmentsComponent.waitForAttachmentsLoaded();
     }
 
     async getInvalidCredentials() {

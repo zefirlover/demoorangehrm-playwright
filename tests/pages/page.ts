@@ -1,9 +1,11 @@
+import { readFile } from 'node:fs/promises';
 import { Locator, Page as PlaywrightPage } from "@playwright/test";
 
 export const genericDropdown = (label: string) => `//label[text()="${label}"]/../following-sibling::div`;
 export const genericDropdownOption = (text: string) => `//div[@role="option" and normalize-space(.)="${text}"]`;
 export const genericInput = (label: string) => `//label[text()="${label}"]/../following-sibling::div//input`;
 export const firstAutocompleteOption = '(//div[@role="option" and not(contains(., "Searching"))])[1]';
+export const confirmDeleteButton = '//button[contains(., "Yes, Delete")]';
 
 export default class Page {
     protected page: PlaywrightPage;
@@ -37,6 +39,21 @@ export default class Page {
 
     async enterText(locator: Locator, text: string) {
         await locator.fill(text);
+    }
+
+    async uploadFile(locator: Locator, filePath: string) {
+        await locator.setInputFiles(filePath);
+    }
+
+    async downloadFile(locator: Locator) {
+        const [download] = await Promise.all([
+            this.page.waitForEvent('download'),
+            this.clickLocator(locator),
+        ]);
+        return {
+            fileName: download.suggestedFilename(),
+            content: await readFile(await download.path(), 'utf8'),
+        };
     }
 
     async waitForLocator(locator: Locator) {

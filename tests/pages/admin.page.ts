@@ -1,16 +1,15 @@
-import Page, { firstAutocompleteOption, genericInput } from './page';
+import Page, { confirmDeleteButton, firstAutocompleteOption, genericInput } from './page';
 
 const addButton = '//button[@type="button" and contains(., "Add")]';
 const employeeNameInput = genericInput('Employee Name');
 const userManagementTab = '//span[normalize-space(.)="User Management"]';
 const usersOption = '//a[@role="menuitem" and normalize-space(.)="Users"]';
-const searchButton = '//button[@type="submit" and contains(., "Search")]';
+const searchButton = 'button[type="submit"]';
 const userRow = (username: string) => `//div[@role="row" and .//div[@role="cell" and normalize-space(.)="${username}"]]`;
 const deleteButton = (username: string) => userRow(username) + '//button[i[contains(@class, "bi-trash")]]';
 const editButton = (username: string) => userRow(username) + '//button[i[contains(@class, "bi-pencil-fill")]]';
 const userStatus = (username: string) => userRow(username) + '//div[@role="cell"][5]';
 const tableLoader = '.oxd-table-loader';
-const confirmDeleteButton = '//button[contains(., "Yes, Delete")]';
 
 export class AdminPage extends Page {
     async getAddButton() {
