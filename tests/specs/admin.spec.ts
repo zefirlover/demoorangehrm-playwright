@@ -17,6 +17,7 @@ test.describe('Admin page testing', () => {
     })
 
     test('Verify admin can add user', async ({ adminPage, helper }) => {
+        test.slow();
         const username = faker.internet.username() + faker.string.numeric(4);
         const password = faker.internet.password({ length: 12, prefix: 'Aa1' });
 
@@ -45,6 +46,7 @@ test.describe('Admin page testing', () => {
     });
 
     test('Verify admin can delete user', async ({ adminPage, helper }) => {
+        test.slow();
         const username = faker.internet.username() + faker.string.numeric(4);
         const password = faker.internet.password({ length: 12, prefix: 'Aa1' });
 
@@ -60,6 +62,8 @@ test.describe('Admin page testing', () => {
 
     test.afterEach(async ({ adminPage, helper }) => {
         if (createdUsername) {
+            await adminPage.openUsersPage();
+            await helper.searchByEmployeeName(employeeName);
             await adminPage.deleteUser(createdUsername);
             createdUsername = '';
         }

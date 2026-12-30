@@ -1,5 +1,6 @@
 import Page, { confirmDeleteButton, firstAutocompleteOption, genericInput, genericTableRow } from './page';
 
+const usersUrl = '/web/index.php/admin/viewSystemUsers';
 const addButton = '//button[@type="button" and contains(., "Add")]';
 const employeeNameInput = genericInput('Employee Name');
 const userManagementTab = '//span[normalize-space(.)="User Management"]';
@@ -12,6 +13,10 @@ const userStatus = (username: string) => userRow(username) + '//div[@role="cell"
 const tableLoader = '.oxd-table-loader';
 
 export class AdminPage extends Page {
+    async openUsersPage() {
+        await super.openUrl(usersUrl);
+    }
+
     async getAddButton() {
         return await super.getElement(addButton);
     }

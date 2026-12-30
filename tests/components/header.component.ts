@@ -1,6 +1,5 @@
 import Page from '../pages/page';
 
-const pageTitle = '.oxd-topbar-header-breadcrumb-module';
 const userProfileImg = 'img[alt="profile picture"]';
 const userDropdown = 'li:has('+userProfileImg+')';
 const logoutOption = userDropdown+' a[href*="/auth/logout"]';

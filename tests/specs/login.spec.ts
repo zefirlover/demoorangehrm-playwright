@@ -5,9 +5,9 @@ test.describe('Login page testing', () => {
     test.beforeEach(async ({ loginPage }) => {
         await loginPage.openBaseUrl();
     })
-    
+
     test('Verify all needed elements are visible', async ({ loginPage }) => {
-        let webpageElements = [
+        const webpageElements = [
             loginPage.getUsernameInput(),
             loginPage.getPasswordInput(),
             loginPage.getLoginButton()
