@@ -1,4 +1,4 @@
-import Page, { confirmDeleteButton } from '../pages/page';
+import Page, { confirmDeleteButton, genericTableRow } from '../pages/page';
 
 const addButton = '//button[@type="button" and contains(., "Add")]';
 const fileInput = 'input[type="file"]';
@@ -6,7 +6,7 @@ const commentInput = 'textarea';
 const saveButton = 'form:has('+fileInput+') button[type="submit"]';
 const recordsFound = '//span[contains(., "Found")]';
 const loader = '.oxd-table-loader';
-const attachmentRow = (description: string) => `//div[@role="row" and .//div[@role="cell" and normalize-space(.)="${description}"]]`;
+const attachmentRow = (description: string) => genericTableRow(description);
 const attachmentFileName = (description: string) => attachmentRow(description) + '//div[@role="cell"][2]';
 const deleteButton = (description: string) => attachmentRow(description) + '//button[i[contains(@class, "bi-trash")]]';
 const downloadButton = (description: string) => attachmentRow(description) + '//button[i[contains(@class, "bi-download")]]';

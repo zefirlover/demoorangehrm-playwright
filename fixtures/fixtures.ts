@@ -6,6 +6,8 @@ import { AddUserPage } from '../tests/pages/addUser.page';
 import { EditUserPage } from '../tests/pages/editUser.page';
 import { MyInfoPage } from '../tests/pages/myInfo.page';
 import { DashboardPage } from '../tests/pages/dashboard.page';
+import { VacanciesPage } from '../tests/pages/vacancies.page';
+import { AddVacancyPage } from '../tests/pages/addVacancy.page';
 import { HeaderComponent } from '../tests/components/header.component';
 import { SidepanelComponent } from '../tests/components/sidepanel.component';
 import { AttachmentsComponent } from '../tests/components/attachments.component';
@@ -19,6 +21,8 @@ type MyFixtures = {
     editUserPage: EditUserPage;
     myInfoPage: MyInfoPage;
     dashboardPage: DashboardPage;
+    vacanciesPage: VacanciesPage;
+    addVacancyPage: AddVacancyPage;
     headerComponent: HeaderComponent;
     sidepanelComponent: SidepanelComponent;
     attachmentsComponent: AttachmentsComponent;
@@ -47,6 +51,12 @@ export const test = base.extend<MyFixtures>({
     dashboardPage: async ({ page }, use) => {
         await use(new DashboardPage(page));
     },
+    vacanciesPage: async ({ page }, use) => {
+        await use(new VacanciesPage(page));
+    },
+    addVacancyPage: async ({ page }, use) => {
+        await use(new AddVacancyPage(page));
+    },
     headerComponent: async ({ page }, use) => {
         await use(new HeaderComponent(page));
     },
@@ -56,7 +66,11 @@ export const test = base.extend<MyFixtures>({
     attachmentsComponent: async ({ page }, use) => {
         await use(new AttachmentsComponent(page));
     },
-    helper: async ({ loginPage, headerComponent, adminPage, addUserPage, attachmentsComponent }, use) => {
-        await use(new Helper(loginPage, headerComponent, adminPage, addUserPage, attachmentsComponent));
+    helper: async ({
+        loginPage, headerComponent, adminPage, addUserPage, attachmentsComponent, vacanciesPage, addVacancyPage,
+    }, use) => {
+        await use(new Helper(
+            loginPage, headerComponent, adminPage, addUserPage, attachmentsComponent, vacanciesPage, addVacancyPage,
+        ));
     }
 })

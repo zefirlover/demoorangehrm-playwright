@@ -2,6 +2,8 @@ import { faker, fakerUK } from '@faker-js/faker';
 import { LoginPage } from '../pages/login.page';
 import { AdminPage } from '../pages/admin.page';
 import { AddUserPage } from '../pages/addUser.page';
+import { VacanciesPage } from '../pages/vacancies.page';
+import { AddVacancyPage } from '../pages/addVacancy.page';
 import { HeaderComponent } from '../components/header.component';
 import { AttachmentsComponent } from '../components/attachments.component';
 
@@ -13,6 +15,8 @@ export class Helper {
     readonly adminPage: AdminPage;
     readonly addUserPage: AddUserPage;
     readonly attachmentsComponent: AttachmentsComponent;
+    readonly vacanciesPage: VacanciesPage;
+    readonly addVacancyPage: AddVacancyPage;
 
     constructor(
         loginPage: LoginPage,
@@ -20,12 +24,16 @@ export class Helper {
         adminPage: AdminPage,
         addUserPage: AddUserPage,
         attachmentsComponent: AttachmentsComponent,
+        vacanciesPage: VacanciesPage,
+        addVacancyPage: AddVacancyPage,
     ) {
         this.loginPage = loginPage;
         this.headerComponent = headerComponent;
         this.adminPage = adminPage;
         this.addUserPage = addUserPage;
         this.attachmentsComponent = attachmentsComponent;
+        this.vacanciesPage = vacanciesPage;
+        this.addVacancyPage = addVacancyPage;
     }
 
     async login(login: string, password: string) {
@@ -70,6 +78,17 @@ export class Helper {
         await this.attachmentsComponent.fillCommentInput(description);
         await this.attachmentsComponent.clickSaveButton();
         await this.attachmentsComponent.waitForAttachmentsLoaded();
+    }
+
+    async createVacancy(vacancyName: string, jobTitle: string, hiringManager: string) {
+        await this.vacanciesPage.clickAddButton();
+        await this.addVacancyPage.waitForAddVacancyForm();
+        await this.addVacancyPage.fillVacancyNameInput(vacancyName);
+        await this.addVacancyPage.selectJobTitle(jobTitle);
+        await this.addVacancyPage.fillHiringManagerInput(hiringManager);
+        await this.addVacancyPage.clickFirstHiringManagerOption();
+        await this.addVacancyPage.clickSaveButton();
+        await this.addVacancyPage.waitForVacancySaved();
     }
 
     async getInvalidCredentials() {
