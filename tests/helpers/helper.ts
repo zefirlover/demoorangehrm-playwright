@@ -1,5 +1,7 @@
 import { faker, fakerUK } from '@faker-js/faker';
 import { LoginPage } from '../pages/login.page';
+import { AdminPage } from '../pages/admin.page';
+import { AddUserPage } from '../pages/addUser.page';
 import { HeaderComponent } from '../components/header.component';
 
 const cyrillicLetters = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя';
@@ -7,10 +9,14 @@ const cyrillicLetters = 'абвгґдеєжзиіїйклмнопрстуфхц�
 export class Helper {
     readonly loginPage: LoginPage;
     readonly headerComponent: HeaderComponent;
+    readonly adminPage: AdminPage;
+    readonly addUserPage: AddUserPage;
 
-    constructor(loginPage: LoginPage, headerComponent: HeaderComponent) {
+    constructor(loginPage: LoginPage, headerComponent: HeaderComponent, adminPage: AdminPage, addUserPage: AddUserPage) {
         this.loginPage = loginPage;
         this.headerComponent = headerComponent;
+        this.adminPage = adminPage;
+        this.addUserPage = addUserPage;
     }
 
     async login(login: string, password: string) {
@@ -24,6 +30,29 @@ export class Helper {
             await this.headerComponent.clickUserDropdown();
             await this.headerComponent.clickLogoutOption();
         }
+    }
+
+    async createUser(employeeName: string, username: string, password: string) {
+        await this.adminPage.clickAddButton();
+        await this.addUserPage.waitForAddUserForm();
+        await this.addUserPage.clickUserRoleDropdown();
+        await this.addUserPage.clickEssOption();
+        await this.addUserPage.clickStatusDropdown();
+        await this.addUserPage.clickEnabledOption();
+        await this.addUserPage.fillEmployeeNameInput(employeeName);
+        await this.addUserPage.clickFirstEmployeeNameOption();
+        await this.addUserPage.fillUsernameInput(username);
+        await this.addUserPage.fillPasswordInput(password);
+        await this.addUserPage.fillConfirmPasswordInput(password);
+        await this.addUserPage.clickSubmitButton();
+        await this.adminPage.waitForUsersList();
+    }
+
+    async searchByEmployeeName(employeeName: string) {
+        await this.adminPage.fillEmployeeNameInput(employeeName);
+        await this.adminPage.clickFirstEmployeeNameOption();
+        await this.adminPage.clickSearchButton();
+        await this.adminPage.waitForTableLoaded();
     }
 
     async getInvalidCredentials() {

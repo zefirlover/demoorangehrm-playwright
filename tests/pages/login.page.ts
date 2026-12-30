@@ -9,10 +9,6 @@ const usernameRequiredError = '.oxd-input-group:has('+usernameInput+') '+fieldEr
 const passwordRequiredError = '.oxd-input-group:has('+passwordInput+') '+fieldError;
 
 export class LoginPage extends Page {
-    constructor(page: Page['page']) {
-        super(page);
-    }
-
     async getUsernameInput() {
         return await super.getElement(usernameInput);
     }

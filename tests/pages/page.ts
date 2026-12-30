@@ -1,5 +1,10 @@
 import { Locator, Page as PlaywrightPage } from "@playwright/test";
 
+export const genericDropdown = (label: string) => `//label[text()="${label}"]/../following-sibling::div`;
+export const genericDropdownOption = (text: string) => `//div[@role="option" and normalize-space(.)="${text}"]`;
+export const genericInput = (label: string) => `//label[text()="${label}"]/../following-sibling::div//input`;
+export const firstAutocompleteOption = '(//div[@role="option" and not(contains(., "Searching"))])[1]';
+
 export default class Page {
     protected page: PlaywrightPage;
 
@@ -36,5 +41,13 @@ export default class Page {
 
     async waitForLocator(locator: Locator) {
         await locator.waitFor({ state: 'visible' });
+    }
+
+    async waitForLocatorHidden(locator: Locator) {
+        await locator.waitFor({ state: 'hidden' });
+    }
+
+    async getInputValue(locator: Locator) {
+        return await locator.inputValue();
     }
 }
