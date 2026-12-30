@@ -5,6 +5,7 @@ import { AdminPage } from '../tests/pages/admin.page';
 import { AddUserPage } from '../tests/pages/addUser.page';
 import { EditUserPage } from '../tests/pages/editUser.page';
 import { MyInfoPage } from '../tests/pages/myInfo.page';
+import { DashboardPage } from '../tests/pages/dashboard.page';
 import { HeaderComponent } from '../tests/components/header.component';
 import { SidepanelComponent } from '../tests/components/sidepanel.component';
 import { AttachmentsComponent } from '../tests/components/attachments.component';
@@ -17,6 +18,7 @@ type MyFixtures = {
     addUserPage: AddUserPage;
     editUserPage: EditUserPage;
     myInfoPage: MyInfoPage;
+    dashboardPage: DashboardPage;
     headerComponent: HeaderComponent;
     sidepanelComponent: SidepanelComponent;
     attachmentsComponent: AttachmentsComponent;
@@ -41,6 +43,9 @@ export const test = base.extend<MyFixtures>({
     },
     myInfoPage: async ({ page }, use) => {
         await use(new MyInfoPage(page));
+    },
+    dashboardPage: async ({ page }, use) => {
+        await use(new DashboardPage(page));
     },
     headerComponent: async ({ page }, use) => {
         await use(new HeaderComponent(page));

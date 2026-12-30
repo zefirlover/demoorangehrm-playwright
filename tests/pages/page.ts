@@ -41,6 +41,10 @@ export default class Page {
         await locator.fill(text);
     }
 
+    async hoverLocator(locator: Locator, position: { x: number; y: number }) {
+        await locator.hover({ position });
+    }
+
     async uploadFile(locator: Locator, filePath: string) {
         await locator.setInputFiles(filePath);
     }
@@ -66,5 +70,19 @@ export default class Page {
 
     async getInputValue(locator: Locator) {
         return await locator.inputValue();
+    }
+
+    async getTexts(locator: Locator) {
+        return await locator.allInnerTexts();
+    }
+
+    async getSize(locator: Locator) {
+        const { width, height } = (await locator.boundingBox())!;
+        return { width, height };
+    }
+
+    async sendGetRequest(path: string) {
+        const response = await this.page.request.get(path);
+        return await response.json();
     }
 }
